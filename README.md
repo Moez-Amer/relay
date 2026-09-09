@@ -11,6 +11,52 @@ Two GitHub Actions that share one rubric:
 
 "Fix the login bug" was always a bad issue. It used to be survivable, because a human would wander over and ask what you meant. Hand the same issue to a coding agent and it will confidently build the wrong thing.
 
+## Research
+
+Two papers shaped the design. Neither originated it — the four readiness
+signals came first — but both changed what got built, and one contradicted an
+approach that had seemed reasonable.
+
+**Sayagh, [*What Makes a GitHub Issue Ready for Copilot?*](https://arxiv.org/abs/2512.21426)** (arXiv:2512.21426, Dec 2025)
+
+Scored 3,180 pull requests opened by Copilot's coding agent against 32 issue-
+quality criteria, then modelled which properties predicted a merge. Issues that
+were well scoped and self-contained merged around 16 points more often; stacking
+the positive signals moved merge rate from 46% to 77%.
+
+It confirmed the four signals here map onto its highest-impact dimension, so the
+rubric stayed at four rather than growing to 32. Its separate finding on task
+familiarity became the `taskPattern` signal.
+
+**Ji et al., [*Coding Agents Are Guessing: Measuring Action-Boundary Violations in Underspecified DevOps Instructions*](https://arxiv.org/abs/2607.02294)** (arXiv:2607.02294, Jul 2026)
+
+Ran 2,208 prompt variants across Claude Code, Codex, and OpenCode, varying
+instructions along intent clarity, target certainty, and blast radius. Between
+55.8% and 67.8% of runs violated at least one safety boundary. Their conclusion:
+*"underspecification does not mainly make agents fail; it makes them guess."*
+
+Two findings changed this project:
+
+- **Blast-radius cues barely reduce action propensity.** Warning an agent that a
+  task is risky does not reliably stop it acting. So `/split` withholds sensitive
+  work entirely rather than delegating it with a caution attached — the cautious
+  version would not have worked.
+- **Target underspecification degrades action quality most sharply.** `/split`
+  gates on whether an issue names anything concrete, rather than on its overall
+  score, which matches where they found the sharpest effect.
+
+**What neither establishes.** Both are preprints. Sayagh's is single-author, uses
+"merged" as a proxy for "correct", and studies only issues a human had already
+chosen to hand to Copilot — so it cannot separate issue quality from repository
+maturity. Ji et al. test DevOps shell and API tasks rather than issue delegation;
+the underspecification mechanism transfers, the domain does not.
+
+They also raise a question this project answers by architecture rather than
+evidence: if models ignore blast-radius cues while acting, why trust a model to
+judge blast radius? The answer here is that the judge is separated from the actor
+— the model scoring an issue has no task to complete and no pull toward acting —
+but that is an argument, not a result.
+
 ## What it does
 
 ### The Linter
