@@ -9,7 +9,11 @@ Two GitHub Actions that share one rubric:
 
 ## Why
 
-"Fix the login bug" was always a bad issue. It used to be survivable, because a human would wander over and ask what you meant. Hand the same issue to a coding agent and it will confidently build the wrong thing.
+A person can work with a vague issue, because they can ask what it means. A coding agent usually won't ask: it guesses, and the wrong change arrives looking finished. Relay checks an issue before an agent gets it, so an unclear one gets a suggested rewrite and risky work goes to a human.
+
+## Origin
+
+The idea comes from two example issues by the organisers of the Microsoft Hackathon 2026: the [agent-readiness linter](https://github.com/reneexeener/msft-hackathon-2026/issues/3), including its four signals, and [`/split`](https://github.com/reneexeener/msft-hackathon-2026/issues/4). I worked on a team version during the hackathon, then wrote Relay on my own afterwards.
 
 ## Research
 
